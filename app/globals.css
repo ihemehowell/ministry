@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-bg: #ede0d4;
+  --color-surface: #faf6ef;
+
+  --color-primary: #7f5539;
+  --color-primary-light: #9c6644;
+
+  --color-accent: #9c6644;
+  --color-secondary: #ddb892;
+  --color-tan: #e6ccb2;
+
+  --color-ink: #2b2118;
+  --color-ink-muted: #6b5b4c;
+
+  /* Fonts */
+  --font-serif: var(--font-display), Georgia, serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-xl2: 1.25rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: color-mix(
+      in srgb,
+      var(--color-secondary) 60%,
+      transparent
+    );
+  }
+
+  :focus-visible {
+    outline: 2px solid #9c6644;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    border: 1px solid color-mix(
+      in srgb,
+      var(--color-secondary) 40%,
+      transparent
+    );
+    border-radius: var(--radius-xl2);
+    background-color: var(--color-surface);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .label {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: var(--color-ink-muted);
+  }
+}
